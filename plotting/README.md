@@ -21,7 +21,16 @@ python3 -m pip install numpy pandas matplotlib
 
 Run the following commands from the `plotting/` folder. Replace example paths and filenames with your own. You need the matching **STANDARDS assembly files**, **Cyclus `.sqlite` output**, or **Serpent case folder**, depending on the script.
 
-## How to run
+## How to run (script)
+
+1. ```bash
+   bash plot_data.sh
+   ```
+   The resulting graphing data will be in a single folder, organized by case.
+
+
+
+## How to run (manual)
 
 **1. Selection policies** — uses STANDARDS files; no Cyclus run needed:
 
@@ -34,7 +43,7 @@ python3 plot_selection_policies.py ../data/standards --set A -o policy_figs
 **2. General fuel-cycle plots** — uses a Cyclus SQLite database:
 
 ```bash
-python3 plot_fuel_cycle.py ../runs/ma_recycle_100.sqlite \
+python3 plot_fuel_cycle.py ../examples/ma_recycle_100.sqlite \
   -o figs_ma --ads MyADS --ref 0 100 \
   --case-dir ../serpent_cases --cycle-time 120
 ```
@@ -54,7 +63,7 @@ Generates `11_fp_yield_curve.png` and `12_loaded_vs_transmuted.png`. You can sup
 **4. ADS core before/after** — uses a Cyclus SQLite database:
 
 ```bash
-python3 plot_ads_before_after.py ../runs/ma_recycle_100.sqlite \
+python3 plot_ads_before_after.py ../examples/ma_recycle_100.sqlite \
   --ads MyADS --case-label 'ADS 1' \
   --output ads1_before_after.png --csv ads1_before_after.csv
 ```
